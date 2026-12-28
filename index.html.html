@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practical Exam Finder — KIET ECE &amp; VLSI (III Semester)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #0d1526;
+      --navy-900: #111b33;
+      --navy-800: #162342;
+      --navy-700: #1e2f56;
+      --cream-50: #faf7f0;
+      --cream-100: #f4efe4;
+      --gold-400: #e2b857;
+      --gold-500: #d4a642;
+      --gold-600: #b88a2a;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream-50);
+      color: var(--navy-900);
+      min-height: 100vh;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    .gold-underline {
+      height: 2px;
+      width: 68px;
+      background: linear-gradient(90deg, #d4a642 0%, rgba(212, 166, 66, 0) 100%);
+    }
+
+    .card-soft-shadow {
+      box-shadow: 0 10px 30px -8px rgba(17, 27, 51, 0.08), 0 2px 8px -2px rgba(17, 27, 51, 0.04);
+    }
+
+    .navy-card-shadow {
+      box-shadow: 0 18px 40px -12px rgba(13, 21, 38, 0.28);
+    }
+
+    .timeline-connector {
+      position: absolute;
+      left: 21px;
+      top: 44px;
+      bottom: -22px;
+      width: 1px;
+      border-left: 1.5px dashed rgba(212, 166, 66, 0.45);
+    }
+
+    .step-pill-shadow {
+      box-shadow: 0 4px 16px -4px rgba(17, 27, 51, 0.07);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-[#d4a642]/30">
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full bg-[#111b33] text-white border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <button id="brandResetBtn" type="button" class="flex items-center gap-2.5 group focus:outline-none">
+        <!-- 2x2 Gold Grid Logo -->
+        <span class="grid grid-cols-2 gap-[3px] w-4 h-4 shrink-0" aria-hidden="true">
+          <span class="rounded-[1.5px] bg-[#d4a642] group-hover:bg-[#e7c268] transition-colors"></span>
+          <span class="rounded-[1.5px] bg-[#d4a642]/75 group-hover:bg-[#e7c268] transition-colors"></span>
+          <span class="rounded-[1.5px] bg-[#d4a642]/75 group-hover:bg-[#e7c268] transition-colors"></span>
+          <span class="rounded-[1.5px] bg-[#d4a642] group-hover:bg-[#e7c268] transition-colors"></span>
+        </span>
+        <span class="font-serif-display tracking-wider text-sm sm:text-base font-semibold text-[#f7eed7]">
+          FINDMYLAB
+        </span>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] sm:text-xs tracking-[0.18em] uppercase text-[#a9b4cc] font-medium">
+          PRACTICAL EXAM FINDER
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20">
+
+    <!-- Hero Title Row -->
+    <div class="flex items-start justify-between gap-4 mb-7">
+      <div>
+        <h1 class="font-serif-display text-3xl sm:text-[42px] leading-tight font-bold text-[#111b33] tracking-tight">
+          Practical Exam Finder
+        </h1>
+        <div class="gold-underline mt-3"></div>
+        <p class="text-xs sm:text-sm text-[#5b657a] mt-2.5">
+          KIET Group of Institutions · Dept. of ECE &amp; ECE (VLSI D&amp;T) · B.Tech III Semester
+        </p>
+      </div>
+
+      <!-- Top-Right Circular Badge (Matches Reference 'Feedback' Star Badge) -->
+      <button
+        id="openCircularBtn"
+        type="button"
+        class="shrink-0 flex flex-col items-center group focus:outline-none"
+        title="View Full Practical Circular"
+      >
+        <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#111b33] border-2 border-[#d4a642] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-[#e2b857]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        </span>
+        <span class="mt-1 px-2.5 py-0.5 rounded-full bg-[#111b33] text-[#f7eed7] text-[10px] font-semibold tracking-wide shadow-sm group-hover:bg-[#1a284a] transition-colors">
+          Schedule
+        </span>
+      </button>
+    </div>
+
+    <!-- 3-Step Progress Pill Bar -->
+    <nav aria-label="Lookup Steps" class="w-full bg-white rounded-full p-1.5 step-pill-shadow border border-[#ebe5d8] mb-7">
+      <div class="grid grid-cols-3 gap-1">
+        <button
+          id="stepBtn1"
+          type="button"
+          class="step-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-[#15203b] text-white"
+        >
+          <span id="stepNum1" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-[#d4a642] text-[#111b33] shrink-0">1</span>
+          <span class="truncate">Roll number</span>
+        </button>
+
+        <button
+          id="stepBtn2"
+          type="button"
+          class="step-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-[#6c758a] hover:text-[#111b33]"
+        >
+          <span id="stepNum2" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-[#ebe5d8] text-[#6c758a] shrink-0">2</span>
+          <span class="truncate">Exam date</span>
+        </button>
+
+        <button
+          id="stepBtn3"
+          type="button"
+          class="step-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-[#6c758a] hover:text-[#111b33]"
+        >
+          <span id="stepNum3" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-[#ebe5d8] text-[#6c758a] shrink-0">3</span>
+          <span class="truncate">Your practical</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Two-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Input & Date Selection Card -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border-t-[3px] border-t-[#d4a642] border-x border-b border-[#ece6da] card-soft-shadow p-6">
+        <form id="rollForm" novalidate>
+          <label for="rollInput" class="block text-sm font-semibold text-[#111b33] mb-2">
+            AKTU / KIET Roll number
+          </label>
+          <div class="relative">
+            <input
+              id="rollInput"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="e.g. 2500290310001"
+              class="w-full h-11 px-3.5 pr-9 rounded-lg border border-[#dfd9cc] bg-[#fdfcfa] text-[#111b33] placeholder-[#9aa2b2] text-sm font-medium focus:outline-none focus:border-[#d4a642] focus:ring-2 focus:ring-[#d4a642]/20 transition-all"
+            />
+            <button
+              id="clearInputBtn"
+              type="button"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9aa2b2] hover:text-[#111b33] p-1"
+              aria-label="Clear roll number"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Inline Validation Error -->
+          <div id="errorBox" class="hidden mt-3 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed"></div>
+
+          <button
+            type="submit"
+            class="mt-4 w-full h-11 rounded-lg bg-[#15203b] hover:bg-[#1d2c50] active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-[#15203b]/15 transition-all flex items-center justify-center gap-2"
+          >
+            <span>Show exam dates</span>
+          </button>
+        </form>
+
+        <!-- Quick Sample Roll Chips -->
+        <div class="mt-4 pt-4 border-t border-[#f0ebe0]">
+          <p class="text-[11px] font-medium uppercase tracking-wider text-[#8a93a6] mb-2">
+            Quick test roll numbers
+          </p>
+          <div class="flex flex-wrap gap-1.5" id="sampleChips">
+            <button type="button" data-roll="2500290310012" class="sample-chip px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#f6f2e8] hover:bg-[#ede5d2] text-[#15203b] border border-[#e6decb] transition-colors">ECE-A1</button>
+            <button type="button" data-roll="2500290310045" class="sample-chip px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#f6f2e8] hover:bg-[#ede5d2] text-[#15203b] border border-[#e6decb] transition-colors">ECE-A2</button>
+            <button type="button" data-roll="2500290310088" class="sample-chip px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#f6f2e8] hover:bg-[#ede5d2] text-[#15203b] border border-[#e6decb] transition-colors">ECE-B1</button>
+            <button type="button" data-roll="2500290310130" class="sample-chip px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#f6f2e8] hover:bg-[#ede5d2] text-[#15203b] border border-[#e6decb] transition-colors">ECE-B2</button>
+            <button type="button" data-roll="2500290310160" class="sample-chip px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#f6f2e8] hover:bg-[#ede5d2] text-[#15203b] border border-[#e6decb] transition-colors">ECE-C1</button>
+            <button type="button" data-roll="2026D0071101002" class="sample-chip px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#f6f2e8] hover:bg-[#ede5d2] text-[#15203b] border border-[#e6decb] transition-colors">ECE-C2</button>
+            <button type="button" data-roll="2500292080010" class="sample-chip px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#f6f2e8] hover:bg-[#ede5d2] text-[#15203b] border border-[#e6decb] transition-colors">VLSI</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Date Picker Section (Revealed after Roll Number Lookup) -->
+        <div id="dateSelectionArea" class="hidden mt-5 pt-5 border-t border-[#ece6da] animate-fade-up">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-[#8a93a6]">Matched Batch</span>
+              <div id="matchedBatchBadge" class="text-sm font-bold text-[#111b33] mt-0.5"></div>
+            </div>
+            <span id="totalLabsPill" class="px-2.5 py-1 rounded-full bg-[#fdf6e3] border border-[#e8cf8e] text-[#8f6716] text-xs font-semibold"></span>
+          </div>
+
+          <!-- Overlap / Disambiguation Notice (Only shown for boundary roll numbers) -->
+          <div id="overlapNotice" class="hidden mb-3.5 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+            <div class="font-semibold mb-1.5" id="overlapTitle">Circular Note</div>
+            <p id="overlapText"></p>
+            <div id="batchSwitchContainer" class="hidden mt-2 flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <p class="text-xs font-semibold text-[#111b33] mb-2">Select exam date</p>
+          <div id="dateButtonsList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Dark Navy Result Card (Matches Reference Design) -->
+      <section class="lg:col-span-7 bg-[#111b33] text-white rounded-2xl navy-card-shadow p-6 sm:p-8 relative overflow-hidden">
+        <!-- Subtle top-right ambient glow -->
+        <div class="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#d4a642]/[0.06] blur-3xl"></div>
+
+        <!-- Card Header -->
+        <div class="relative flex flex-wrap items-start justify-between gap-3 mb-7">
+          <div>
+            <h2 id="resultHeading" class="font-serif-display text-2xl sm:text-[26px] font-semibold text-[#f7f2e7] tracking-tight">
+              Your practical will appear here
+            </h2>
+            <p id="resultSubheading" class="hidden text-xs sm:text-sm text-[#9aa6c0] mt-1"></p>
+          </div>
+
+          <button
+            id="copyScheduleBtn"
+            type="button"
+            class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-[#e9dfca] transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 text-[#e2b857]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy</span>
+          </button>
+        </div>
+
+        <!-- Slot Switcher (When selected date has 2+ practicals) -->
+        <div id="slotTabsContainer" class="hidden mb-6 flex flex-wrap gap-2"></div>
+
+        <!-- Empty Placeholder State (Exact Visual Match to Reference Image) -->
+        <div id="emptyResultState" class="relative space-y-6">
+          <!-- Row 1: Exam Date -->
+          <div class="relative flex items-center gap-4">
+            <div class="timeline-connector"></div>
+            <div class="w-11 h-11 rounded-full border border-[#d4a642]/55 bg-[#15213d] flex items-center justify-center shrink-0 z-10">
+              <svg class="w-5 h-5 text-[#d4a642]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs text-[#8d99b5] font-medium">Exam date</div>
+              <div class="text-xl sm:text-2xl font-bold text-[#4e5973] tracking-tight">Date &amp; day</div>
+            </div>
+          </div>
+
+          <!-- Row 2: Batch -->
+          <div class="relative flex items-center gap-4">
+            <div class="timeline-connector"></div>
+            <div class="w-11 h-11 rounded-full border border-[#d4a642]/55 bg-[#15213d] flex items-center justify-center shrink-0 z-10">
+              <svg class="w-5 h-5 text-[#d4a642]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs text-[#8d99b5] font-medium">Class / Batch</div>
+              <div class="text-xl sm:text-2xl font-bold text-[#4e5973] tracking-tight">Batch name</div>
+            </div>
+          </div>
+
+          <!-- Row 3: Subject Practical -->
+          <div class="relative flex items-center gap-4">
+            <div class="timeline-connector"></div>
+            <div class="w-11 h-11 rounded-full border border-[#d4a642]/55 bg-[#15213d] flex items-center justify-center shrink-0 z-10">
+              <svg class="w-5 h-5 text-[#d4a642]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs text-[#8d99b5] font-medium">Subject practical</div>
+              <div class="text-xl sm:text-2xl font-bold text-[#4e5973] tracking-tight">Lab name &amp; code</div>
+            </div>
+          </div>
+
+          <!-- Row 4: Highlighted Bottom Inset Box (Time Slot) -->
+          <div class="pt-1">
+            <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-[#d4a642] text-[#111b33] flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-[#8d99b5] font-medium">Time slot</div>
+                <div class="text-2xl sm:text-3xl font-bold text-[#826c3d] tracking-tight">Time</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Populated Practical Results Container -->
+        <div id="populatedResultState" class="hidden relative space-y-6"></div>
+
+        <!-- Official Footer Note inside Navy Card (Shown when populated) -->
+        <div id="reportingNotice" class="hidden mt-6 pt-4 border-t border-white/10 flex items-start gap-2.5 text-xs text-[#a5b1ca]">
+          <svg class="w-4 h-4 text-[#d4a642] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Report in your respective lab along with your practical records. (Circular dated 28.12.2026 · Dean, ECE)</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating Bottom-Right Help Button (Matches Reference Design) -->
+  <button
+    id="openHelpBtn"
+    type="button"
+    class="fixed bottom-5 right-5 w-11 h-11 rounded-full bg-[#111b33] border-2 border-[#d4a642] text-[#e2b857] flex items-center justify-center shadow-lg hover:scale-105 transition-transform z-30"
+    aria-label="Help and Instructions"
+    title="Help &amp; Circular Info"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+    </svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-[#111b33] text-[#f7eed7] border border-[#d4a642]/50 text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50"
+  ></div>
+
+  <!-- Full Circular Schedule Modal -->
+  <div id="circularModal" class="hidden fixed inset-0 z-50 bg-[#0d1526]/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#faf7f0] rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-[#e3dccb] shadow-2xl">
+      <div class="bg-[#111b33] text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-display text-lg font-semibold text-[#f7eed7]">Revised External Practical Schedule</h3>
+          <p class="text-xs text-[#9aa6c0]">KIET Group of Institutions · B.Tech III Semester ECE &amp; VLSI · Circular 28.12.2026</p>
+        </div>
+        <button id="closeCircularBtn" type="button" class="text-[#9aa6c0] hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="overflow-x-auto rounded-xl border border-[#e3dccb] bg-white">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#f4efe4] text-[#111b33] border-b border-[#e3dccb]">
+                <th class="py-2.5 px-3 font-semibold">Lab &amp; Code</th>
+                <th class="py-2.5 px-3 font-semibold">Batch / Roll Range</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Date</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Time</th>
+              </tr>
+            </thead>
+            <tbody id="fullScheduleTableBody" class="divide-y divide-[#f0ebe0] text-[#2c364c]"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="hidden fixed inset-0 z-50 bg-[#0d1526]/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#faf7f0] rounded-2xl max-w-md w-full overflow-hidden border border-[#e3dccb] shadow-2xl">
+      <div class="bg-[#111b33] text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-serif-display text-lg font-semibold text-[#f7eed7]">How to Use</h3>
+        <button id="closeHelpBtn" type="button" class="text-[#9aa6c0] hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors" aria-label="Close help">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-3 text-sm text-[#2c364c]">
+        <p><strong>1. Enter your roll number:</strong> Type your 13-digit AKTU/KIET roll number (e.g. <code class="px-1.5 py-0.5 rounded bg-[#ede7d9] text-xs">2500290310012</code>) or lateral/special roll number (e.g. <code class="px-1.5 py-0.5 rounded bg-[#ede7d9] text-xs">2026D0071101001</code>).</p>
+        <p><strong>2. Pick an exam date:</strong> Choose <span class="font-medium">30.12.2026</span>, <span class="font-medium">31.12.2026</span>, or <span class="font-medium">All dates</span> to inspect your practical lab, subject code, batch, and time slot.</p>
+        <p><strong>3. Reporting rule:</strong> All B.Tech III Semester ECE and ECE (VLSI D&amp;T) students must report in their respective labs along with their practical records.</p>
+        <div class="pt-2 text-xs text-[#6c758a] border-t border-[#e5dfd2]">
+          Source: Revised External Practical Schedule (ECE &amp; VLSI — III Semester), Circular dated 28.12.2026.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED SCHEDULE DATA (KIET ECE & VLSI III Semester, Circular 28.12.2026)
+    // =========================================================================
+
+    const BATCH_SCHEDULES = {
+      'ECE-A1': {
+        label: 'ECE-A1',
+        branch: 'B.Tech III Sem · ECE',
+        rangeText: '2500290310001 – 2500290310036',
+        practicals: [
+          {
+            lab: 'Microelectronic Circuit Lab',
+            code: 'EC301P',
+            dateKey: '2026-12-30',
+            dateDisplay: '30.12.2026',
+            day: 'Wednesday',
+            time: '09:00 am – 11:00 am',
+            sortOrder: 1
+          },
+          {
+            lab: 'Analog Communication Lab',
+            code: 'EC205P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '09:00 am – 11:00 am',
+            sortOrder: 1
+          },
+          {
+            lab: 'Database Systems Lab',
+            code: 'IT301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '02:00 pm – 04:30 pm',
+            sortOrder: 2
+          }
+        ]
+      },
+      'ECE-A2': {
+        label: 'ECE-A2',
+        branch: 'B.Tech III Sem · ECE',
+        rangeText: '2500290310037 – 2500290310070 + listed rolls',
+        practicals: [
+          {
+            lab: 'Microelectronic Circuit Lab',
+            code: 'EC301P',
+            dateKey: '2026-12-30',
+            dateDisplay: '30.12.2026',
+            day: 'Wednesday',
+            time: '11:00 am – 01:00 pm',
+            sortOrder: 1
+          },
+          {
+            lab: 'Database Systems Lab',
+            code: 'IT301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '09:00 am – 11:00 am',
+            sortOrder: 1
+          },
+          {
+            lab: 'Analog Communication Lab',
+            code: 'EC205P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '11:00 am – 01:00 pm',
+            sortOrder: 2
+          }
+        ]
+      },
+      'ECE-B1': {
+        label: 'ECE-B1',
+        branch: 'B.Tech III Sem · ECE',
+        rangeText: '2500290310071 – 2500290310107',
+        practicals: [
+          {
+            lab: 'Microelectronic Circuit Lab',
+            code: 'EC301P',
+            dateKey: '2026-12-30',
+            dateDisplay: '30.12.2026',
+            day: 'Wednesday',
+            time: '02:00 pm – 04:30 pm',
+            sortOrder: 1
+          },
+          {
+            lab: 'Database Systems Lab',
+            code: 'IT301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '11:00 am – 01:00 pm',
+            sortOrder: 1
+          },
+          {
+            lab: 'Analog Communication Lab',
+            code: 'EC205P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '02:00 pm – 04:30 pm',
+            sortOrder: 2
+          }
+        ]
+      },
+      'ECE-B2-P1': {
+        label: 'ECE-B2 (Group 1)',
+        branch: 'B.Tech III Sem · ECE',
+        rangeText: '2500290310109 – 2500290310124',
+        practicals: [
+          {
+            lab: 'Analog Communication Lab',
+            code: 'EC205P',
+            dateKey: '2026-12-30',
+            dateDisplay: '30.12.2026',
+            day: 'Wednesday',
+            time: '09:00 am – 11:00 am',
+            sortOrder: 1
+          },
+          {
+            lab: 'Microelectronic Circuit Lab',
+            code: 'EC301P',
+            dateKey: '2026-12-30',
+            dateDisplay: '30.12.2026',
+            day: 'Wednesday',
+            time: '02:00 pm – 04:30 pm',
+            sortOrder: 2
+          },
+          {
+            lab: 'Database Systems Lab',
+            code: 'IT301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '11:00 am – 01:00 pm',
+            sortOrder: 1
+          }
+        ]
+      },
+      'ECE-B2-P2': {
+        label: 'ECE-B2 (Group 2)',
+        branch: 'B.Tech III Sem · ECE',
+        rangeText: '2500290310125 – 2500290310147',
+        practicals: [
+          {
+            lab: 'Analog Communication Lab',
+            code: 'EC205P',
+            dateKey: '2026-12-30',
+            dateDisplay: '30.12.2026',
+            day: 'Wednesday',
+            time: '09:00 am – 11:00 am',
+            sortOrder: 1
+          },
+          {
+            lab: 'Microelectronic Circuit Lab',
+            code: 'EC301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '09:00 am – 11:30 am',
+            sortOrder: 1
+          },
+          {
+            lab: 'Database Systems Lab',
+            code: 'IT301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '02:00 pm – 04:30 pm',
+            sortOrder: 2
+          }
+        ]
+      },
+      'ECE-C1': {
+        label: 'ECE-C1',
+        branch: 'B.Tech III Sem · ECE',
+        rangeText: '2500290310145 – 2500290310184 + 2500290310058',
+        practicals: [
+          {
+            lab: 'Analog Communication Lab',
+            code: 'EC205P',
+            dateKey: '2026-12-30',
+            dateDisplay: '30.12.2026',
+            day: 'Wednesday',
+            time: '11:00 am – 01:00 pm',
+            sortOrder: 1
+          },
+          {
+            lab: 'Microelectronic Circuit Lab',
+            code: 'EC301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '09:00 am – 11:30 am',
+            sortOrder: 1
+          },
+          {
+            lab: 'Database Systems Lab',
+            code: 'IT301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '02:00 pm – 04:30 pm',
+            sortOrder: 2
+          }
+        ]
+      },
+      'ECE-C2': {
+        label: 'ECE-C2',
+        branch: 'B.Tech III Sem · ECE',
+        rangeText: '2500290310184 – 2500290310222 + listed rolls',
+        practicals: [
+          {
+            lab: 'Analog Communication Lab',
+            code: 'EC205P',
+            dateKey: '2026-12-30',
+            dateDisplay: '30.12.2026',
+            day: 'Wednesday',
+            time: '02:00 pm – 04:30 pm',
+            sortOrder: 1
+          },
+          {
+            lab: 'Database Systems Lab',
+            code: 'IT301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '09:00 am – 11:30 am',
+            sortOrder: 1
+          },
+          {
+            lab: 'Microelectronic Circuit Lab',
+            code: 'EC301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '11:30 am – 01:00 pm',
+            sortOrder: 2
+          }
+        ]
+      },
+      'VLSI': {
+        label: 'ECE (VLSI D & T)',
+        branch: 'B.Tech III Sem · ECE (VLSI D & T)',
+        rangeText: '2500292080002 – 2500292080030 + 2500290230046',
+        practicals: [
+          {
+            lab: 'Communication Engineering Lab',
+            code: 'EC223P',
+            dateKey: '2026-12-30',
+            dateDisplay: '30.12.2026',
+            day: 'Wednesday',
+            time: '09:00 am – 12:00 Noon',
+            sortOrder: 1
+          },
+          {
+            lab: 'Database Systems Lab',
+            code: 'IT301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '11:30 am – 01:00 pm',
+            sortOrder: 1
+          },
+          {
+            lab: 'Microelectronic Circuit Lab',
+            code: 'EC301P',
+            dateKey: '2026-12-31',
+            dateDisplay: '31.12.2026',
+            day: 'Thursday',
+            time: '02:00 pm – 04:30 pm',
+            sortOrder: 2
+          }
+        ]
+      }
+    };
+
+    // Explicit individual roll overrides from the circular
+    const EXPLICIT_ROLL_MAP = {
+      '2026D00711C01006': { batches: ['ECE-A2'], note: null },
+      '2026D0071101006':  { batches: ['ECE-A2'], note: null },
+      '2026D0071101001':  { batches: ['ECE-A2'], note: null },
+      '2026D0071101004':  { batches: ['ECE-A2'], note: null },
+      '2026D0071101005':  { batches: ['ECE-A2'], note: null },
+      '2500290310118':    { batches: ['ECE-A2', 'ECE-B2-P1'], note: 'Explicitly listed under ECE-A2 in the circular (also falls numerically in ECE-B2 range).' },
+      '2500290310172':    { batches: ['ECE-A2', 'ECE-C1'], note: 'Explicitly listed under ECE-A2 in the circular (also falls numerically in ECE-C1 range).' },
+      '2500290310192':    { batches: ['ECE-A2', 'ECE-C2'], note: 'Explicitly listed under ECE-A2 in the circular (also falls numerically in ECE-C2 range).' },
+      '2500290310208':    { batches: ['ECE-A2', 'ECE-C2'], note: 'Explicitly listed under ECE-A2 in the circular (also falls numerically in ECE-C2 range).' },
+      '2500290310058':    { batches: ['ECE-C1', 'ECE-A2'], note: 'Explicitly listed under ECE-C1 in the circular (also falls numerically in ECE-A2 range).' },
+      '2026D0071101002':  { batches: ['ECE-C2'], note: null },
+      '2026D0071101003':  { batches: ['ECE-C2'], note: null },
+      '2500290230046':    { batches: ['VLSI'], note: null }
+    };
+
+    // Full circular table rows for reference modal
+    const FULL_CIRCULAR_ROWS = [
+      { lab: 'Microelectronic Circuit Lab (EC301P)', batch: 'ECE-A1 (2500290310001–2500290310036)', date: '30.12.2026 (Wed)', time: '09:00 am – 11:00 am' },
+      { lab: 'Microelectronic Circuit Lab (EC301P)', batch: 'ECE-A2 (2500290310037–2500290310070) + listed rolls', date: '30.12.2026 (Wed)', time: '11:00 am – 01:00 pm' },
+      { lab: 'Microelectronic Circuit Lab (EC301P)', batch: 'ECE-B1 (0071–0107) & ECE-B2 (0109–0124)', date: '30.12.2026 (Wed)', time: '02:00 pm – 04:30 pm' },
+      { lab: 'Microelectronic Circuit Lab (EC301P)', batch: 'ECE-B2 (0125–0147) & ECE-C1 (0145–0184, 0058)', date: '31.12.2026 (Thu)', time: '09:00 am – 11:30 am' },
+      { lab: 'Microelectronic Circuit Lab (EC301P)', batch: 'ECE-C2 (0184–0222) + 2026D0071101002, 1003', date: '31.12.2026 (Thu)', time: '11:30 am – 01:00 pm' },
+      { lab: 'Microelectronic Circuit Lab (EC301P)', batch: 'ECE (VLSI D&T): 2500292080002–0030, 2500290230046', date: '31.12.2026 (Thu)', time: '02:00 pm – 04:30 pm' },
+      { lab: 'Analog Communication Lab (EC205P)', batch: 'ECE-B2 (2500290310109–2500290310147)', date: '30.12.2026 (Wed)', time: '09:00 am – 11:00 am' },
+      { lab: 'Analog Communication Lab (EC205P)', batch: 'ECE-C1 (2500290310145–2500290310184) & 0058', date: '30.12.2026 (Wed)', time: '11:00 am – 01:00 pm' },
+      { lab: 'Analog Communication Lab (EC205P)', batch: 'ECE-C2 (0184–0222) + 2026D0071101002, 1003', date: '30.12.2026 (Wed)', time: '02:00 pm – 04:30 pm' },
+      { lab: 'Analog Communication Lab (EC205P)', batch: 'ECE-A1 (2500290310001–2500290310036)', date: '31.12.2026 (Thu)', time: '09:00 am – 11:00 am' },
+      { lab: 'Analog Communication Lab (EC205P)', batch: 'ECE-A2 (2500290310037–2500290310070) + listed rolls', date: '31.12.2026 (Thu)', time: '11:00 am – 01:00 pm' },
+      { lab: 'Analog Communication Lab (EC205P)', batch: 'ECE-B1 (2500290310071–2500290310107)', date: '31.12.2026 (Thu)', time: '02:00 pm – 04:30 pm' },
+      { lab: 'Communication Engineering Lab (EC223P)', batch: 'ECE (VLSI D&T): 2500292080002–0030, 2500290230046', date: '30.12.2026 (Wed)', time: '09:00 am – 12:00 Noon' },
+      { lab: 'Database Systems Lab (IT301P)', batch: 'ECE-A2 (2500290310037–2500290310070) + listed rolls', date: '31.12.2026 (Thu)', time: '09:00 am – 11:00 am' },
+      { lab: 'Database Systems Lab (IT301P)', batch: 'ECE-B1 (0071–0107) & ECE-B2 (0109–0124)', date: '31.12.2026 (Thu)', time: '11:00 am – 01:00 pm' },
+      { lab: 'Database Systems Lab (IT301P)', batch: 'ECE-A1 (2500290310001–2500290310036)', date: '31.12.2026 (Thu)', time: '02:00 pm – 04:30 pm' },
+      { lab: 'Database Systems Lab (IT301P)', batch: 'ECE-C2 (0184–0222) + 2026D0071101002, 1003', date: '31.12.2026 (Thu)', time: '09:00 am – 11:30 am' },
+      { lab: 'Database Systems Lab (IT301P)', batch: 'ECE (VLSI D&T): 2500292080002–0030, 2500290230046', date: '31.12.2026 (Thu)', time: '11:30 am – 01:00 pm' },
+      { lab: 'Database Systems Lab (IT301P)', batch: 'ECE-B2 (0125–0147) & ECE-C1 (0145–0184, 0058)', date: '31.12.2026 (Thu)', time: '02:00 pm – 04:30 pm' }
+    ];
+
+    function lookupRollNumber(rawInput) {
+      const cleaned = rawInput.trim().toUpperCase().replace(/\s+/g, '');
+      if (!cleaned) {
+        return { error: 'Please enter your AKTU / KIET roll number first.' };
+      }
+
+      // 1. Check explicit roll assignments first
+      if (EXPLICIT_ROLL_MAP[cleaned]) {
+        const entry = EXPLICIT_ROLL_MAP[cleaned];
+        return {
+          roll: cleaned,
+          batches: entry.batches,
+          note: entry.note
+        };
+      }
+
+      // 2. Check numeric ECE rolls: 2500290310001 – 2500290310222
+      if (/^2500290310\d{3}$/.test(cleaned)) {
+        const num = parseInt(cleaned.slice(-3), 10);
+        if (num >= 1 && num <= 36) return { roll: cleaned, batches: ['ECE-A1'], note: null };
+        if (num >= 37 && num <= 70) return { roll: cleaned, batches: ['ECE-A2'], note: null };
+        if (num >= 71 && num <= 107) return { roll: cleaned, batches: ['ECE-B1'], note: null };
+        if (num >= 109 && num <= 124) return { roll: cleaned, batches: ['ECE-B2-P1'], note: null };
+        if (num >= 125 && num <= 144) return { roll: cleaned, batches: ['ECE-B2-P2'], note: null };
+        if (num >= 145 && num <= 147) {
+          return {
+            roll: cleaned,
+            batches: ['ECE-B2-P2', 'ECE-C1'],
+            note: 'Roll numbers 2500290310145–147 appear in both ECE-B2 and ECE-C1 ranges on the circular. Switch batches below to compare.'
+          };
+        }
+        if (num >= 148 && num <= 183) return { roll: cleaned, batches: ['ECE-C1'], note: null };
+        if (num === 184) {
+          return {
+            roll: cleaned,
+            batches: ['ECE-C1', 'ECE-C2'],
+            note: 'Roll number 2500290310184 appears at the boundary of both ECE-C1 and ECE-C2 on the circular. Switch batches below to compare.'
+          };
+        }
+        if (num >= 185 && num <= 222) {
+          return {
+            roll: cleaned,
+            batches: ['ECE-C2'],
+            note: null
+          };
+        }
+      }
+
+      // 3. Check VLSI rolls: 13-digit 2500292080002–2500292080030 or 12-digit 250029208002–250029208030
+      if (/^25002920800\d{2}$/.test(cleaned)) {
+        const num = parseInt(cleaned.slice(-2), 10);
+        if (num >= 2 && num <= 30) return { roll: cleaned, batches: ['VLSI'], note: null };
+      }
+      if (/^2500292080\d{2}$/.test(cleaned)) {
+        const num = parseInt(cleaned.slice(-2), 10);
+        if (num >= 2 && num <= 30) return { roll: cleaned, batches: ['VLSI'], note: null };
+      }
+
+      return {
+        error: `Roll number "${cleaned}" was not found in the III Semester ECE / VLSI practical schedule. Check the digits or tap "Schedule" at the top right to view all listed ranges.`
+      };
+    }
+
+    // =========================================================================
+    // APP STATE & DOM REFERENCES
+    // =========================================================================
+    const state = {
+      step: 1, // 1: Roll number, 2: Exam date, 3: Your practical
+      roll: '',
+      matchedBatches: [],
+      activeBatchKey: null,
+      note: null,
+      selectedDate: null, // '2026-12-30' | '2026-12-31' | 'ALL'
+      selectedSlotIndex: 0 // 0, 1, or 'ALL'
+    };
+
+    const el = {
+      rollForm: document.getElementById('rollForm'),
+      rollInput: document.getElementById('rollInput'),
+      clearInputBtn: document.getElementById('clearInputBtn'),
+      errorBox: document.getElementById('errorBox'),
+      dateSelectionArea: document.getElementById('dateSelectionArea'),
+      matchedBatchBadge: document.getElementById('matchedBatchBadge'),
+      totalLabsPill: document.getElementById('totalLabsPill'),
+      overlapNotice: document.getElementById('overlapNotice'),
+      overlapText: document.getElementById('overlapText'),
+      batchSwitchContainer: document.getElementById('batchSwitchContainer'),
+      dateButtonsList: document.getElementById('dateButtonsList'),
+      resultHeading: document.getElementById('resultHeading'),
+      resultSubheading: document.getElementById('resultSubheading'),
+      copyScheduleBtn: document.getElementById('copyScheduleBtn'),
+      slotTabsContainer: document.getElementById('slotTabsContainer'),
+      emptyResultState: document.getElementById('emptyResultState'),
+      populatedResultState: document.getElementById('populatedResultState'),
+      reportingNotice: document.getElementById('reportingNotice'),
+      stepBtns: [
+        document.getElementById('stepBtn1'),
+        document.getElementById('stepBtn2'),
+        document.getElementById('stepBtn3')
+      ],
+      stepNums: [
+        document.getElementById('stepNum1'),
+        document.getElementById('stepNum2'),
+        document.getElementById('stepNum3')
+      ],
+      brandResetBtn: document.getElementById('brandResetBtn'),
+      openCircularBtn: document.getElementById('openCircularBtn'),
+      closeCircularBtn: document.getElementById('closeCircularBtn'),
+      circularModal: document.getElementById('circularModal'),
+      fullScheduleTableBody: document.getElementById('fullScheduleTableBody'),
+      openHelpBtn: document.getElementById('openHelpBtn'),
+      closeHelpBtn: document.getElementById('closeHelpBtn'),
+      helpModal: document.getElementById('helpModal'),
+      toast: document.getElementById('toast')
+    };
+
+    // =========================================================================
+    // RENDERING HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.remove('opacity-0');
+      el.toast.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.remove('opacity-100');
+        el.toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function renderSteps() {
+      el.stepBtns.forEach((btn, idx) => {
+        const stepNum = idx + 1;
+        const badge = el.stepNums[idx];
+        const isActive = state.step === stepNum;
+        const isCompleted = state.step > stepNum;
+
+        if (isActive) {
+          btn.className = 'step-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-[#15203b] text-white shadow-sm';
+          badge.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-[#d4a642] text-[#111b33] shrink-0';
+        } else if (isCompleted) {
+          btn.className = 'step-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-[#15203b] hover:bg-[#f6f2e8] cursor-pointer';
+          badge.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-[#d4a642]/25 text-[#8f6716] shrink-0';
+        } else {
+          btn.className = 'step-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 text-[#7d869a] hover:text-[#15203b]';
+          badge.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-[#ebe5d8] text-[#7d869a] shrink-0';
+        }
+      });
+    }
+
+    function renderDateOptions() {
+      if (!state.activeBatchKey) {
+        el.dateSelectionArea.classList.add('hidden');
+        return;
+      }
+
+      const batch = BATCH_SCHEDULES[state.activeBatchKey];
+      el.dateSelectionArea.classList.remove('hidden');
+      el.matchedBatchBadge.textContent = `${batch.label} · ${batch.branch}`;
+      el.totalLabsPill.textContent = `${batch.practicals.length} Practicals`;
+
+      // Overlap / Circular Note
+      if (state.note) {
+        el.overlapNotice.classList.remove('hidden');
+        el.overlapText.textContent = state.note;
+        if (state.matchedBatches.length > 1) {
+          el.batchSwitchContainer.classList.remove('hidden');
+          el.batchSwitchContainer.innerHTML = state.matchedBatches.map((bk) => {
+            const b = BATCH_SCHEDULES[bk];
+            const active = bk === state.activeBatchKey;
+            return `<button type="button" data-batch="${bk}" class="batch-switch-btn px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+              active
+                ? 'bg-[#15203b] text-white'
+                : 'bg-white text-[#15203b] border border-amber-300 hover:bg-amber-100'
+            }">${b.label}</button>`;
+          }).join('');
+        } else {
+          el.batchSwitchContainer.classList.add('hidden');
+        }
+      } else {
+        el.overlapNotice.classList.add('hidden');
+      }
+
+      // Group practicals by date
+      const datesMap = new Map();
+      batch.practicals.forEach((p) => {
+        if (!datesMap.has(p.dateKey)) {
+          datesMap.set(p.dateKey, { dateKey: p.dateKey, dateDisplay: p.dateDisplay, day: p.day, items: [] });
+        }
+        datesMap.get(p.dateKey).items.push(p);
+      });
+
+      const dateEntries = Array.from(datesMap.values());
+      let html = '';
+
+      dateEntries.forEach((d) => {
+        const isSelected = state.selectedDate === d.dateKey;
+        const countLabel = d.items.length === 1 ? '1 Lab' : `${d.items.length} Labs`;
+        html += `
+          <button
+            type="button"
+            data-date="${d.dateKey}"
+            class="date-option-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl border text-left transition-all ${
+              isSelected
+                ? 'bg-[#15203b] text-white border-[#15203b] shadow-md'
+                : 'bg-[#fdfcfa] text-[#111b33] border-[#e5dfd2] hover:border-[#d4a642] hover:bg-[#faf5e8]'
+            }"
+          >
+            <div>
+              <div class="text-sm font-semibold">${d.dateDisplay} <span class="${isSelected ? 'text-[#d4a642]' : 'text-[#6c758a]'} font-normal">(${d.day})</span></div>
+              <div class="text-[11px] mt-0.5 ${isSelected ? 'text-[#c3cde2]' : 'text-[#7b8499]'} truncate max-w-[230px]">
+                ${d.items.map((x) => x.code).join(' · ')}
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${
+              isSelected
+                ? 'bg-[#d4a642] text-[#111b33]'
+                : 'bg-[#f1eadb] text-[#5e4a1c]'
+            }">${countLabel}</span>
+          </button>
+        `;
+      });
+
+      // Add "All Exam Dates" option
+      const isAll = state.selectedDate === 'ALL';
+      html += `
+        <button
+          type="button"
+          data-date="ALL"
+          class="date-option-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition-all ${
+            isAll
+              ? 'bg-[#15203b] text-white border-[#15203b] shadow-md'
+              : 'bg-white text-[#111b33] border-dashed border-[#d9d0be] hover:border-[#d4a642] hover:bg-[#faf5e8]'
+          }"
+        >
+          <span class="text-xs sm:text-sm font-semibold">Show all exam dates</span>
+          <span class="text-[11px] font-semibold ${isAll ? 'text-[#e2b857]' : 'text-[#7b8499]'}">${batch.practicals.length} total</span>
+        </button>
+      `;
+
+      el.dateButtonsList.innerHTML = html;
+    }
+
+    function buildTimelineCardHTML(practical, batchLabel, showDividerTop) {
+      return `
+        <div class="${showDividerTop ? 'pt-6 border-t border-white/10' : ''} space-y-5 animate-fade-up">
+          <!-- Row 1: Exam Date -->
+          <div class="relative flex items-center gap-4">
+            <div class="timeline-connector"></div>
+            <div class="w-11 h-11 rounded-full border border-[#d4a642] bg-[#162342] flex items-center justify-center shrink-0 z-10">
+              <svg class="w-5 h-5 text-[#e2b857]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs text-[#9aa6c0] font-medium">Exam date</div>
+              <div class="text-lg sm:text-xl font-bold text-white tracking-tight">
+                ${practical.dateDisplay} <span class="font-medium text-[#d4a642]">(${practical.day})</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Class / Batch -->
+          <div class="relative flex items-center gap-4">
+            <div class="timeline-connector"></div>
+            <div class="w-11 h-11 rounded-full border border-[#d4a642] bg-[#162342] flex items-center justify-center shrink-0 z-10">
+              <svg class="w-5 h-5 text-[#e2b857]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs text-[#9aa6c0] font-medium">Class / Batch</div>
+              <div class="text-lg sm:text-xl font-bold text-white tracking-tight">${batchLabel}</div>
+            </div>
+          </div>
+
+          <!-- Row 3: Subject Practical -->
+          <div class="relative flex items-center gap-4">
+            <div class="timeline-connector"></div>
+            <div class="w-11 h-11 rounded-full border border-[#d4a642] bg-[#162342] flex items-center justify-center shrink-0 z-10">
+              <svg class="w-5 h-5 text-[#e2b857]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs text-[#9aa6c0] font-medium">Subject practical</div>
+              <div class="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
+                ${practical.lab}
+                <span class="inline-block ml-1.5 px-2 py-0.5 rounded bg-[#d4a642]/20 border border-[#d4a642]/40 text-[#e9c46a] text-xs font-semibold align-middle">${practical.code}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4: Highlighted Time Slot Inset Box -->
+          <div class="pt-1">
+            <div class="rounded-xl bg-white/[0.06] border border-[#d4a642]/30 p-4 sm:p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-[#d4a642] text-[#111b33] flex items-center justify-center shrink-0 shadow-md">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-[#aeb9d0] font-medium">Time slot</div>
+                <div class="text-xl sm:text-2xl font-bold text-[#e7be5c] tracking-tight">${practical.time}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResultPanel() {
+      if (!state.activeBatchKey || !state.selectedDate) {
+        el.resultHeading.textContent = 'Your practical will appear here';
+        el.resultSubheading.classList.add('hidden');
+        el.copyScheduleBtn.classList.add('hidden');
+        el.copyScheduleBtn.classList.remove('flex');
+        el.slotTabsContainer.classList.add('hidden');
+        el.emptyResultState.classList.remove('hidden');
+        el.populatedResultState.classList.add('hidden');
+        el.reportingNotice.classList.add('hidden');
+        return;
+      }
+
+      const batch = BATCH_SCHEDULES[state.activeBatchKey];
+      const filtered = state.selectedDate === 'ALL'
+        ? batch.practicals
+        : batch.practicals.filter((p) => p.dateKey === state.selectedDate);
+
+      el.resultHeading.textContent = 'Your practical schedule';
+      el.resultSubheading.textContent = `Roll No: ${state.roll} · ${batch.label}`;
+      el.resultSubheading.classList.remove('hidden');
+      el.copyScheduleBtn.classList.remove('hidden');
+      el.copyScheduleBtn.classList.add('flex');
+      el.emptyResultState.classList.add('hidden');
+      el.populatedResultState.classList.remove('hidden');
+      el.reportingNotice.classList.remove('hidden');
+
+      // Show slot filter pills if more than 1 practical is in the current view
+      if (filtered.length > 1) {
+        el.slotTabsContainer.classList.remove('hidden');
+        let tabsHtml = `
+          <button type="button" data-slot="ALL" class="slot-tab-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+            state.selectedSlotIndex === 'ALL'
+              ? 'bg-[#d4a642] text-[#111b33]'
+              : 'bg-white/[0.08] text-[#cfd8eb] hover:bg-white/[0.14]'
+          }">All (${filtered.length})</button>
+        `;
+        filtered.forEach((item, idx) => {
+          const active = state.selectedSlotIndex === idx;
+          tabsHtml += `
+            <button type="button" data-slot="${idx}" class="slot-tab-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+              active
+                ? 'bg-[#d4a642] text-[#111b33]'
+                : 'bg-white/[0.08] text-[#cfd8eb] hover:bg-white/[0.14]'
+            }">${item.code} · ${item.time.split('–')[0].trim()}</button>
+          `;
+        });
+        el.slotTabsContainer.innerHTML = tabsHtml;
+      } else {
+        el.slotTabsContainer.classList.add('hidden');
+      }
+
+      const toRender = (filtered.length > 1 && state.selectedSlotIndex !== 'ALL')
+        ? [filtered[state.selectedSlotIndex] || filtered[0]]
+        : filtered;
+
+      el.populatedResultState.innerHTML = toRender
+        .map((item, idx) => buildTimelineCardHTML(item, batch.label, idx > 0))
+        .join('');
+    }
+
+    function renderAll() {
+      renderSteps();
+      renderDateOptions();
+      renderResultPanel();
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    function handleLookup(rollStr) {
+      el.errorBox.classList.add('hidden');
+      const res = lookupRollNumber(rollStr);
+      if (res.error) {
+        el.errorBox.textContent = res.error;
+        el.errorBox.classList.remove('hidden');
+        state.step = 1;
+        state.activeBatchKey = null;
+        state.selectedDate = null;
+        renderAll();
+        return;
+      }
+
+      state.roll = res.roll;
+      state.matchedBatches = res.batches;
+      state.activeBatchKey = res.batches[0];
+      state.note = res.note;
+      state.selectedDate = 'ALL';
+      state.selectedSlotIndex = 'ALL';
+      state.step = 3;
+
+      try {
+        localStorage.setItem('kiet_practical_last_roll', res.roll);
+      } catch (e) {}
+
+      renderAll();
+    }
+
+    el.rollForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleLookup(el.rollInput.value);
+    });
+
+    el.rollInput.addEventListener('input', () => {
+      if (el.rollInput.value.trim().length > 0) {
+        el.clearInputBtn.classList.remove('hidden');
+      } else {
+        el.clearInputBtn.classList.add('hidden');
+      }
+      el.errorBox.classList.add('hidden');
+    });
+
+    el.clearInputBtn.addEventListener('click', () => {
+      el.rollInput.value = '';
+      el.clearInputBtn.classList.add('hidden');
+      el.errorBox.classList.add('hidden');
+      state.step = 1;
+      state.roll = '';
+      state.activeBatchKey = null;
+      state.selectedDate = null;
+      state.note = null;
+      renderAll();
+      el.rollInput.focus();
+    });
+
+    document.getElementById('sampleChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.sample-chip');
+      if (!btn) return;
+      const sampleRoll = btn.getAttribute('data-roll');
+      el.rollInput.value = sampleRoll;
+      el.clearInputBtn.classList.remove('hidden');
+      handleLookup(sampleRoll);
+    });
+
+    el.dateButtonsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.date-option-btn');
+      if (!btn) return;
+      state.selectedDate = btn.getAttribute('data-date');
+      state.selectedSlotIndex = 'ALL';
+      state.step = 3;
+      renderAll();
+    });
+
+    el.batchSwitchContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.batch-switch-btn');
+      if (!btn) return;
+      state.activeBatchKey = btn.getAttribute('data-batch');
+      state.selectedSlotIndex = 'ALL';
+      renderAll();
+    });
+
+    el.slotTabsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.slot-tab-btn');
+      if (!btn) return;
+      const val = btn.getAttribute('data-slot');
+      state.selectedSlotIndex = val === 'ALL' ? 'ALL' : parseInt(val, 10);
+      renderResultPanel();
+    });
+
+    // Step pill navigation
+    el.stepBtns[0].addEventListener('click', () => {
+      state.step = 1;
+      renderSteps();
+      el.rollInput.focus();
+    });
+    el.stepBtns[1].addEventListener('click', () => {
+      if (!state.activeBatchKey) {
+        showToast('Enter your roll number first.');
+        el.rollInput.focus();
+        return;
+      }
+      state.step = 2;
+      renderSteps();
+      el.dateSelectionArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    el.stepBtns[2].addEventListener('click', () => {
+      if (!state.activeBatchKey) {
+        showToast('Enter your roll number first.');
+        el.rollInput.focus();
+        return;
+      }
+      state.step = 3;
+      renderSteps();
+    });
+
+    el.brandResetBtn.addEventListener('click', () => {
+      el.clearInputBtn.click();
+    });
+
+    // Copy schedule
+    el.copyScheduleBtn.addEventListener('click', () => {
+      if (!state.activeBatchKey) return;
+      const batch = BATCH_SCHEDULES[state.activeBatchKey];
+      const lines = [
+        `KIET Practical Exam Schedule (III Sem)`,
+        `Roll No: ${state.roll} | Batch: ${batch.label}`,
+        ...batch.practicals.map((p) => `- ${p.dateDisplay} (${p.day}) | ${p.time} | ${p.lab} (${p.code})`)
+      ];
+      const text = lines.join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Schedule copied to clipboard!'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Schedule copied to clipboard!');
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Full Circular Modal
+    function populateCircularTable() {
+      el.fullScheduleTableBody.innerHTML = FULL_CIRCULAR_ROWS.map((r) => `
+        <tr class="hover:bg-[#faf7f0] transition-colors">
+          <td class="py-2.5 px-3 font-medium text-[#111b33]">${r.lab}</td>
+          <td class="py-2.5 px-3">${r.batch}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap font-medium">${r.date}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap text-[#8f6716] font-semibold">${r.time}</td>
+        </tr>
+      `).join('');
+    }
+
+    el.openCircularBtn.addEventListener('click', () => {
+      el.circularModal.classList.remove('hidden');
+    });
+    el.closeCircularBtn.addEventListener('click', () => {
+      el.circularModal.classList.add('hidden');
+    });
+    el.circularModal.addEventListener('click', (e) => {
+      if (e.target === el.circularModal) el.circularModal.classList.add('hidden');
+    });
+
+    // Help Modal
+    el.openHelpBtn.addEventListener('click', () => {
+      el.helpModal.classList.remove('hidden');
+    });
+    el.closeHelpBtn.addEventListener('click', () => {
+      el.helpModal.classList.add('hidden');
+    });
+    el.helpModal.addEventListener('click', (e) => {
+      if (e.target === el.helpModal) el.helpModal.classList.add('hidden');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        el.circularModal.classList.add('hidden');
+        el.helpModal.classList.add('hidden');
+      }
+    });
+
+    // Initialize
+    populateCircularTable();
+    renderAll();
+  </script>
+</body>
+</html>
